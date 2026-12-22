@@ -1,0 +1,50 @@
+{% extends "Email/NewTemplate.html.twig" %}
+
+{% block css %}
+    {{ parent() }}
+    .btn, .btn a { background-color: {{ cuenta.color }}; }
+    .company, .company a, .jmv-redes a { color: {{ cuenta.color }}; }
+{% endblock %}
+
+{% block body %}
+    <table style="width:100%; background-color:#f6f9fc; color:black">
+        <tr>
+            <td>&nbsp;&nbsp;&nbsp;</td>
+            <td style="padding:15px 10px; text-align:center; border-bottom:4px solid {{ cuenta.color }}">
+                {% if cuenta.urlweb %}<a href="{{ cuenta.redes().Web }}" style="text-decoration:none">{% endif %}
+                {% if logoUrl %}
+                    <img src="{{ logoUrl }}" alt="{{ nombre }}" height="{{ cuenta.altologo }}" style="height:{{ cuenta.altologo }}px; width:auto; max-width:100%"/>
+                {% else %}
+                    <span class="company" style="color:{{ cuenta.color }}; font-size:2em; font-weight:bold">{{ nombre }}</span>
+                {% endif %}
+                {% if cuenta.urlweb %}</a>{% endif %}
+            </td>
+            <td>&nbsp;&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+            <td>&nbsp;&nbsp;&nbsp;</td>
+            <td class="container" style="background-color:#FFFFFF; border-radius:5px; color:black; font-size:1em; padding:15px">
+                {% for block in mainBlocks %}
+                    {{ block.render() | raw }}
+                {% endfor %}
+            </td>
+            <td>&nbsp;&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+            <td>&nbsp;&nbsp;&nbsp;</td>
+            <td class="footer" style="font-size:12px; color:black; padding:10px">
+                {% for block in footerBlocks %}
+                    {{ block.render(true) | raw }}
+                {% endfor %}
+                {% if cuenta.redes() is not empty %}
+                    <p class="jmv-redes" style="text-align:center">
+                        {% for red, url in cuenta.redes() %}
+                            <a href="{{ url }}" style="color:{{ cuenta.color }}">{{ red }}</a>{{ loop.last ? '' : ' · ' }}
+                        {% endfor %}
+                    </p>
+                {% endif %}
+            </td>
+            <td>&nbsp;&nbsp;&nbsp;</td>
+        </tr>
+    </table>
+{% endblock %}

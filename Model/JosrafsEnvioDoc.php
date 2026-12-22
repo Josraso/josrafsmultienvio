@@ -43,6 +43,9 @@ class JosrafsEnvioDoc extends ModelClass
     /** @var string */
     public $modelo;
 
+    /** @var string Cliente (C:código) o proveedor (P:código) del documento. */
+    public $sujeto;
+
     /**
      * Devuelve el registro del documento, o null si ese documento no se ha enviado todavía.
      */
@@ -58,6 +61,19 @@ class JosrafsEnvioDoc extends ModelClass
         }
 
         return null;
+    }
+
+    /**
+     * Último envío a un cliente o proveedor, sea cual sea el documento.
+     */
+    public static function ultimoDe(?string $sujeto): ?self
+    {
+        if (empty($sujeto)) {
+            return null;
+        }
+
+        $envios = static::all([Where::eq('sujeto', $sujeto)], ['fecha' => 'DESC'], 0, 1);
+        return $envios[0] ?? null;
     }
 
     public function clear(): void
@@ -80,11 +96,11 @@ class JosrafsEnvioDoc extends ModelClass
     }
 
     /**
-     * Apunta (o actualiza) el formato con el que se ha enviado un documento.
+     * Apunta (o actualiza) la cuenta y el formato con los que se ha enviado un documento.
      */
-    public static function recordar(string $modelo, string $codigo, ?int $idformato, ?int $idcuenta, ?string $email): bool
+    public static function recordar(string $modelo, string $codigo, ?int $idformato, ?int $idcuenta, ?string $email, ?string $sujeto = null): bool
     {
-        if (empty($modelo) || empty($codigo) || empty($idformato)) {
+        if (empty($modelo) || empty($codigo)) {
             return false;
         }
 
@@ -98,6 +114,7 @@ class JosrafsEnvioDoc extends ModelClass
         $registro->idformato = $idformato;
         $registro->idcuenta = $idcuenta;
         $registro->email = $email;
+        $registro->sujeto = $sujeto;
         $registro->fecha = Tools::dateTime();
 
         return $registro->save();
