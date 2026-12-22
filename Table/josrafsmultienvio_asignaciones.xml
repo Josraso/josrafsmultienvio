@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Document   : josrafsmultienvio_asignaciones.xml
+    Author     : Josra
+    Description:
+        Usuarios y grupos que pueden enviar con cada cuenta.
+-->
+<table>
+    <column>
+        <name>codrole</name>
+        <type>character varying(20)</type>
+    </column>
+    <column>
+        <name>id</name>
+        <type>serial</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>idcuenta</name>
+        <type>integer</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>nick</name>
+        <type>character varying(50)</type>
+    </column>
+    <constraint>
+        <name>josrafsmultienvio_asignaciones_pkey</name>
+        <type>PRIMARY KEY (id)</type>
+    </constraint>
+    <constraint>
+        <name>ca_josrafsmultienvio_asignaciones_cuentas</name>
+        <type>FOREIGN KEY (idcuenta) REFERENCES josrafsmultienvio_cuentas (id) ON DELETE CASCADE ON UPDATE CASCADE</type>
+    </constraint>
+    <constraint>
+        <name>ca_josrafsmultienvio_asignaciones_users</name>
+        <type>FOREIGN KEY (nick) REFERENCES users (nick) ON DELETE CASCADE ON UPDATE CASCADE</type>
+    </constraint>
+    <constraint>
+        <name>ca_josrafsmultienvio_asignaciones_roles</name>
+        <type>FOREIGN KEY (codrole) REFERENCES roles (codrole) ON DELETE CASCADE ON UPDATE CASCADE</type>
+    </constraint>
+</table>

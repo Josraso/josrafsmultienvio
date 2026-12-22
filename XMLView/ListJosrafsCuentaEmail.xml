@@ -19,7 +19,10 @@
         <column name="jmv-remitente" order="130">
             <widget type="text" fieldname="remitente"/>
         </column>
-        <column name="printing-format" order="140">
+        <column name="logo" order="140">
+            <widget type="library" fieldname="idlogo"/>
+        </column>
+        <column name="printing-format" order="145">
             <widget type="select" fieldname="idformato">
                 <values source="formatos_documentos" fieldcode="id" fieldtitle="nombre"/>
             </widget>
@@ -30,9 +33,6 @@
         <column name="default" order="160">
             <widget type="checkbox" fieldname="predeterminada"/>
         </column>
-        <column name="jmv-orden" display="center" order="170">
-            <widget type="number" fieldname="orden"/>
-        </column>
         <column name="jmv-ultimo-test" order="180">
             <widget type="datetime" fieldname="testfecha"/>
         </column>
@@ -40,7 +40,7 @@
     <rows>
         <row type="status">
             <option color="warning" fieldname="activa" title="jmv-desactivada">0</option>
-            <option color="danger" fieldname="testok" title="mail-test-error">0</option>
+            <option color="danger" fieldname="testok" title="jmv-test-fallido">0</option>
         </row>
     </rows>
 </view>

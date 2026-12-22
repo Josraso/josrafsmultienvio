@@ -1,0 +1,18 @@
+{# Debajo de "Desde": con qué nombre y qué logo va a salir el correo, según la cuenta elegida. #}
+{% if fsc.newMail.resumenJosrafs is defined %}
+    <div id="jmv-panel" class="alert alert-light border d-flex align-items-center py-2 mb-3"
+         data-cuentas="{{ fsc.newMail.resumenJosrafs() | json_encode | e('html_attr') }}"
+         data-pdf="{{ fsc.request.queryOrInput('fileName', '') and fsc.request.queryOrInput('modelCode', '') ? fsc.url() ~ '&action=jmv-ver-pdf&email-from=' : '' }}">
+        <img id="jmv-logo" src="" alt="" class="me-3" style="max-height:48px; max-width:140px; display:none"/>
+        <div class="flex-grow-1">
+            <div>{{ trans('jmv-usara') }} <strong id="jmv-remitente"></strong></div>
+            <small class="text-muted">
+                <span id="jmv-formato" data-habitual="{{ trans('jmv-logo-habitual') }}"></span>
+                <span id="jmv-recordada" style="display:none">· {{ trans('jmv-recordada') }}</span>
+            </small>
+        </div>
+        <a id="jmv-pdf" href="#" target="_blank" class="btn btn-sm btn-outline-secondary" style="display:none">
+            <i class="fa-solid fa-file-pdf fa-fw" aria-hidden="true"></i> {{ trans('jmv-ver-pdf-envio') }}
+        </a>
+    </div>
+{% endif %}

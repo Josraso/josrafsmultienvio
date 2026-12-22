@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1 — 2026-12-22
+
+Se arregla:
+
+- El PDF adjunto ya sale con el logo de la cuenta elegida. En la 1.0 no llegaba a cambiarse: el correo salia con el PDF de siempre y un aviso en pantalla.
+- La cuenta predeterminada sale de verdad elegida en "Desde". Antes salia primera en la lista, pero la elegida era la de la instalacion.
+- El campo Empresa de la cuenta ahora funciona: la cuenta solo se ofrece en los documentos de esa empresa.
+- Al volver a generar el PDF se respeta el idioma con el que se pidio.
+- La ficha ya no enseña la contraseña cifrada. Si se deja vacia, se conserva la guardada.
+
+Cambia:
+
+- La ficha de la cuenta va por pasos: la cuenta, el logo, el servidor, el diseño y las copias.
+- El logo se elige directamente en la cuenta, sin tener que crear antes un formato de documento. Se usa en el PDF y en la cabecera del correo.
+- Con Gmail, Outlook, Yahoo e iCloud el servidor se rellena solo. Al cambiar el puerto se ajusta la encriptacion.
+- "Probar conexion" guarda antes lo que hay en pantalla y, si falla, dice el motivo y que hay que tocar.
+- Las cuentas nuevas comprueban el certificado del servidor. Si no es valido, la prueba lo dice.
+
+Nuevo:
+
+- En la pantalla de envio se ve el nombre y el logo con los que va a salir el correo, y un boton para ver el PDF antes de enviarlo.
+- Diseño del correo por cuenta: logo, color, firma, web y redes sociales, con "Ver correo" y "Enviarme una prueba".
+- La cuenta que ya estaba configurada en FacturaScripts se da de alta sola como cuenta de envio.
+- Al enviar se propone la cuenta que se uso la ultima vez con ese cliente. Se puede desactivar en las opciones.
+- Cada cuenta se puede asignar a usuarios o grupos. Sin asignar, la usan todos.
+- Limite opcional de correos por hora en cada cuenta.
+- Se puede elegir por que cuenta salen los avisos automaticos de FacturaScripts.
+
 ## 1.0 — 2026-11-24
 
 Primera version.

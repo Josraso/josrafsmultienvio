@@ -8,6 +8,7 @@ namespace FacturaScripts\Plugins\josrafsmultienvio\Extension\Controller;
 
 use Closure;
 use FacturaScripts\Core\Tools;
+use FacturaScripts\Plugins\josrafsmultienvio\Lib\Josrafs\Cuentas;
 use FacturaScripts\Plugins\josrafsmultienvio\Lib\Josrafs\Secretos;
 use FacturaScripts\Plugins\josrafsmultienvio\Model\JosrafsCuentaEmail;
 
@@ -32,6 +33,21 @@ class ConfigEmail
             $this->addEditView('EditJosrafsOpciones', 'Settings', 'jmv-opciones', 'fa-solid fa-sliders')
                 ->setSettings('btnNew', false)
                 ->setSettings('btnDelete', false);
+        };
+    }
+
+    /**
+     * La cuenta de FacturaScripts también está en Cuentas de envío: si aquí se le cambia
+     * la contraseña o el servidor, se cambia allí.
+     */
+    public function execAfterAction(): Closure
+    {
+        return function ($action) {
+            if ($action === 'edit' && $this->active === 'ConfigEmail') {
+                Cuentas::sincronizarNativa();
+            }
+
+            return null;
         };
     }
 

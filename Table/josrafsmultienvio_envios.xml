@@ -37,6 +37,10 @@
         <type>character varying(30)</type>
         <null>NO</null>
     </column>
+    <column>
+        <name>sujeto</name>
+        <type>character varying(20)</type>
+    </column>
     <constraint>
         <name>josrafsmultienvio_envios_pkey</name>
         <type>PRIMARY KEY (id)</type>
